@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Token | SmartQ</title>
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    
+    <style>
+        /* --- 1. HIDE THE BANNER (Shift & Hide Fix) --- */
+        .goog-te-banner-frame.skiptranslate {
+            display: none !important;
+            position: absolute !important;
+            top: -1000px !important;
+            left: -1000px !important;
+            height: 0px !important;
+            width: 0px !important;
+            visibility: hidden !important;
+        }
+
+        body {
+            top: 0px !important;
+            position: static !important;
+        }
+
+        /* --- 2. STYLE THE DROPDOWN --- */
+        .goog-te-gadget { color: transparent !important; }
+        
+        .goog-te-gadget .goog-te-combo {
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background: white;
+            font-weight: 500;
+            color: #333;
+            outline: none;
+            margin: 0; /* Reset margins */
+        }
+
+        /* --- 3. WRAPPER FOR LOGO + TRANSLATE --- */
+        /* Keeps them together on the left side */
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Space between Logo and Translate Button */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            
+            <div class="logo-wrapper">
+                <div class="logo">Smart<span>Q</span></div>
+                
+                <div id="google_translate_element"></div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="form-container">
+        <div class="token-card">
+            <h2>Generate Your Token</h2>
+            <p>Please provide the details below to join the digital queue.</p>
+
+            <form id="tokenForm">
+
+                <div class="input-group">
+                    <label for="pincode">Office Pincode</label>
+                    <input
+                    type="text"
+                    id="pincode"
+                    placeholder="Enter 6-digit office pincode"
+                    required
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    />
+                </div>
+
+                <div class="input-group">
+                    <label for="services">Select Service</label>
+                    <select id="services" required>
+                    <option value="" disabled selected>
+                        Choose service (counter will be assigned)
+                    </option>
+                    <option value="cash-deposit" data-counter="1">
+                        Cash Deposit / Withdrawal (Counter 1)
+                    </option>
+                    <option value="passbook" data-counter="2">
+                        Passbook Update (Counter 2)
+                    </option>
+                    <option value="account-opening" data-counter="3">
+                        New Account Opening (Counter 3)
+                    </option>
+                    <option value="loan-enquiry" data-counter="4">
+                        Loan Enquiry & Application (Counter 4)
+                    </option>
+                    <option value="complaints" data-counter="5">
+                        Customer Support / Complaints (Counter 5)
+                    </option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="customerName">Your Name</label>
+                    <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your full name"
+                    required
+                    minlength="3"
+                    />
+                </div>
+
+                <div class="input-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input
+                    type="tel"
+                    id="mobile"
+                    placeholder="Enter 10-digit mobile number"
+                    required
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    />
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Generate Token
+                </button>
+
+            </form>
+
+            <a href="homepage.html" class="back-link">← Back to Home</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SmartQ Queue Management System</p>
+    </footer>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,mr,ta,te,bn,gu,kn,ml,pa',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { 
+        getFirestore, collection, query, where, orderBy, limit, getDocs, addDoc, serverTimestamp 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCwLXoyXsMrsyMxn6JzDKIcAuJOfOVm3ao",
+      authDomain: "smart-queue-management-s-53be9.firebaseapp.com",
+      projectId: "smart-queue-management-s-53be9"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("tokenForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const pincode = document.getElementById("pincode").value;
+      const serviceSelect = document.getElementById("services");
+      const service = serviceSelect.value;
+      const counterNumber = String(serviceSelect.options[serviceSelect.selectedIndex].dataset.counter);
+      const customerName = document.getElementById("customerName").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+
+      try {
+          // RECOVERY CHECK
+          const recoveryQuery = query(
+              collection(db, "tokens"),
+              where("mobile", "==", mobile),
+              where("customerName", "==", customerName),
+              where("status", "in", ["waiting", "serving"]) 
+          );
+
+          const recoverySnap = await getDocs(recoveryQuery);
+
+          if (!recoverySnap.empty) {
+              const oldDoc = recoverySnap.docs[0];
+              const oldData = oldDoc.data();
+              
+              localStorage.setItem("myTokenId", oldDoc.id);
+              localStorage.setItem("myTokenNumber", oldData.tokenNumber);
+              localStorage.setItem("myCounter", oldData.counterNumber);
+              
+              alert(`Welcome back, ${oldData.customerName}! \nFound active token (${oldData.tokenNumber}). \nRedirecting...`);
+              window.location.href = "token-status.html";
+              return; 
+          }
+
+          // CREATE NEW
+          const lastTokenQuery = query(
+            collection(db, "tokens"),
+            where("counterNumber", "==", counterNumber),
+            orderBy("createdAt", "desc"),
+            limit(1)
+          );
+
+          const snap = await getDocs(lastTokenQuery);
+          let next = 1;
+          if (!snap.empty) {
+            const lastToken = snap.docs[0].data().tokenNumber;
+            next = parseInt(lastToken.split("-")[1]) + 1; 
+          }
+
+          const tokenNumber = `C${counterNumber}-${next}`;
+
+          const docRef = await addDoc(collection(db, "tokens"), {
+            tokenNumber,
+            customerName,
+            mobile,
+            pincode,
+            service,
+            counterNumber,
+            status: "waiting",
+            createdAt: serverTimestamp(),
+            calledAt: null,
+            servedAt: null,
+            rejectedAt: null
+          });
+
+          localStorage.setItem("myTokenId", docRef.id);
+          localStorage.setItem("myTokenNumber", tokenNumber);
+          localStorage.setItem("myCounter", counterNumber);
+          localStorage.setItem("pincode", pincode);
+
+          window.location.href = "token-status.html";
+
+      } catch (error) {
+          console.error("Error:", error);
+          if (error.message.includes("indexes")) {
+              alert("System initializing... Check console for Index Link.");
+          } else {
+              alert("System Error: " + error.message);
+          }
+      }
+    });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login | SmartQ</title>
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. POSITION THE WIDGET (Top Left) --- */
+        #google_translate_element {
+            position: absolute; /* Take it out of normal flow */
+            top: 20px;
+            left: 20px;
+            z-index: 1000; /* Ensure it's above the background */
+        }
+
+        /* --- 2. HIDE THE ANNOYING GOOGLE BANNER (Same fix as Homepage) --- */
+        .goog-te-banner-frame.skiptranslate {
+            display: none !important;
+            position: absolute !important;
+            top: -1000px !important;
+            left: -1000px !important;
+            height: 0px !important;
+            width: 0px !important;
+            visibility: hidden !important;
+        }
+
+        body {
+            top: 0px !important;
+            position: static !important;
+        }
+
+        /* --- 3. STYLE THE DROPDOWN --- */
+        .goog-te-gadget {
+            color: transparent !important; /* Hide 'Powered by Google' */
+        }
+        
+        .goog-te-gadget .goog-te-combo {
+            color: #333 !important;
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background-color: rgba(255,255,255,0.9);
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body class="login-page">
+    
+    <div id="google_translate_element"></div>
+
+    <div class="animated-bg"></div>
+    
+    <div class="login-container">
+        <div class="login-card">
+            <div class="brand">
+                Smart<span>Q</span>
+            </div>
+            <h2>Staff Login</h2>
+            <p>Access the management dashboard</p>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Login Role</label>
+                    <select id="role" required>
+                        <option value="admin">Administrator</option>
+                        <option value="operator">Operator</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="name@company.com" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+    
+    
+    <script type="module" src="frontend-logic.js"></script>
+</body>
+</html>
