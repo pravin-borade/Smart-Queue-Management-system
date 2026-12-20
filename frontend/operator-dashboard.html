@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Operator Panel | SmartQ</title>
+  <link rel="stylesheet" href="homepage.css" />
+  <link rel="stylesheet" href="mobile-responsive.css">
+</head>
+
+
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">Smart<span>Q</span></div>
+
+
+
+    <p class="staff-info">
+      Operator: <strong id="operator-name">Loading...</strong>
+    </p>
+
+    <p class="staff-info">
+      Counter:
+      <span class="counter-badge" id="counter-number">--</span>
+    </p>
+
+    <hr />
+
+    <nav class="side-nav">
+      <a href="#" class="active">Current Queue</a>
+      <a href="#history">History</a>
+      <a href="index.html">Logout</a>
+    </nav>
+
+    <div id="google_translate_element"></div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+      <h1>Counter Management</h1>
+      <div class="status-indicator" id="operator-status">
+        ● Connecting...
+      </div>
+    </header>
+
+    <!-- CURRENT TOKEN -->
+    <section class="operator-controls">
+      <div class="current-token-box">
+        <h3>Now Serving</h3>
+        <div class="token-number" id="current-token">--</div>
+        <p>
+          Service:
+          <strong id="current-service">--</strong>
+        </p>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="action-grid">
+        <button class="btn-action call" id="btn-call-next">
+          Call Next
+        </button>
+
+        <button class="btn-action complete" id="btn-complete">
+          Mark Completed
+        </button>
+
+        <button class="btn-action noshow" id="btn-noshow">
+          No Show
+        </button>
+      </div>
+    </section>
+
+    <!-- WAITING LIST -->
+    <section class="waiting-list">
+      <h3>Waiting List</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Customer</th>
+            <th>Service</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="waiting-table-body">
+          <!-- REAL-TIME DATA COMES HERE -->
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- Dashboard -->
+  <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="js/operator-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Live Queue Status | SmartQ</title>
+    <link rel="stylesheet" href="token-status.css">
+    <style>
+        /* Highlight style for the current user */
+        .highlight-me {
+            background-color: #dbeafe;
+            border-left: 4px solid #2563eb;
+            font-weight: bold;
+        }
+        
+        /* Hidden by default, appears when status is 'serving' */
+        #serving-banner {
+            display: none; 
+            background: #22c55e;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        #serving-banner h2 { margin: 0; font-size: 1.8rem; }
+        #serving-banner p { font-size: 1.1rem; margin-top: 10px; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .wait-time-box {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px dashed #cbd5e1;
+            color: #64748b;
+        }
+        .wait-time-box strong { color: #0f172a; font-size: 1.2rem; }
+
+        /* --- GOOGLE TRANSLATE POSITIONING --- */
+        #google_translate_element {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 1000;
+        }
+
+        /* Hide the annoying Google Top Banner */
+        .goog-te-banner-frame.skiptranslate {
+            display: none !important;
+            visibility: hidden !important;
+        }
+        body { top: 0px !important; position: static !important; }
+
+        /* Style the Dropdown */
+        .goog-te-gadget { color: transparent !important; }
+        .goog-te-gadget .goog-te-combo {
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            background: rgba(255,255,255,0.9);
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="google_translate_element"></div>
+
+    <div class="queue-container">
+        <a href="index.html">← Home</a>
+        
+        <div id="serving-banner">
+            <h2>🔔 It's Your Turn!</h2>
+            <p>Please proceed immediately to <strong id="banner-counter">Counter --</strong></p>
+            <p style="font-size: 0.9rem; opacity: 0.9;">Operator is waiting for you.</p>
+        </div>
+
+        <div id="status-card" class="card now-serving">
+            <h3>Your Token</h3>
+            <div class="token-number" id="my-token-display">--</div>
+            
+            <div class="wait-time-box">
+                Estimated Wait Time: <br>
+                <strong id="est-wait-time">Calculating...</strong>
+            </div>
+
+            <p class="hint">Please wait comfortably. The list updates automatically.</p>
+        </div>
+
+        <div class="card queue-list" id="queue-list-card">
+            <h3>Upcoming Queue (Counter <span id="view-counter">--</span>)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Token</th>
+                        <th>Initial</th>
+                        <th>Pos</th>
+                    </tr>
+                </thead>
+                <tbody id="status-table-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,mr,ta,te,bn,gu,kn,ml,pa',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" async src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="js/token-status.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Token | SmartQ</title>
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="mobile-responsive.css">
+    
+    <style>
+        /* --- 1. HIDE THE BANNER (Shift & Hide Fix) --- */
+        .goog-te-banner-frame.skiptranslate {
+            display: none !important;
+            position: absolute !important;
+            top: -1000px !important;
+            left: -1000px !important;
+            height: 0px !important;
+            width: 0px !important;
+            visibility: hidden !important;
+        }
+
+        body {
+            top: 0px !important;
+            position: static !important;
+        }
+
+        /* --- 2. STYLE THE DROPDOWN --- */
+        .goog-te-gadget { color: transparent !important; }
+        
+        .goog-te-gadget .goog-te-combo {
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background: white;
+            font-weight: 500;
+            color: #333;
+            outline: none;
+            margin: 0; /* Reset margins */
+        }
+
+        /* --- 3. WRAPPER FOR LOGO + TRANSLATE --- */
+        /* Keeps them together on the left side */
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Space between Logo and Translate Button */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            
+            <div class="logo-wrapper">
+                <div class="logo">Smart<span>Q</span></div>
+                
+                <div id="google_translate_element"></div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="form-container">
+        <div class="token-card">
+            <h2>Generate Your Token</h2>
+            <p>Please provide the details below to join the digital queue.</p>
+
+            <form id="tokenForm">
+
+                <div class="input-group">
+                    <label for="pincode">Office Pincode</label>
+                    <input
+                    type="text"
+                    id="pincode"
+                    placeholder="Enter 6-digit office pincode"
+                    required
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    />
+                </div>
+
+                <div class="input-group">
+                    <label for="services">Select Service</label>
+                    <select id="services" required><option value="">Loading available services…</option></select>
+                </div>
+
+                <div class="input-group">
+                    <label for="customerName">Your Name</label>
+                    <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your full name"
+                    required
+                    minlength="3"
+                    />
+                </div>
+
+                <div class="input-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input
+                    type="tel"
+                    id="mobile"
+                    placeholder="Enter 10-digit mobile number"
+                    required
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    />
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Generate Token
+                </button>
+
+            </form>
+
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SmartQ Queue Management System</p>
+    </footer>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,mr,ta,te,bn,gu,kn,ml,pa',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" async src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="js/pincode.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+/* ===============================
+   BASE
+   =============================== */
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #eef4fb, #f9fbff);
+    color: #1f2937;
+}
+
+/* ===============================
+   HEADER
+   =============================== */
+.queue-header {
+    text-align: center;
+    padding: 28px 16px 20px;
+}
+
+.queue-header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: #0b3a6f;
+}
+
+.queue-header p {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: #5f6f81;
+}
+
+/* ===============================
+   CONTAINER
+   =============================== */
+.queue-container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 16px;
+    display: grid;
+    grid-gap: 18px;
+}
+
+/* ===============================
+   CARDS
+   =============================== */
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.08),
+        0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.card h3 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 1rem;
+    color: #374151;
+    font-weight: 600;
+}
+
+/* ===============================
+   TOKEN DISPLAY
+   =============================== */
+.token-number {
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #1b6ec2;
+}
+
+.now-serving .token-number.serving {
+    color: #dc2626;
+}
+
+/* ===============================
+   HINT TEXT
+   =============================== */
+.hint {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+/* ===============================
+   QUEUE TABLE
+   =============================== */
+.queue-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.queue-list th,
+.queue-list td {
+    padding: 10px 6px;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.queue-list thead th {
+    color: #6b7280;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.queue-list tbody tr:not(:last-child) td {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.queue-list td {
+    color: #374151;
+}
+
+/* ===============================
+   MOBILE TWEAKS
+   =============================== */
+@media (max-width: 480px) {
+    .token-number {
+        font-size: 2rem;
+    }
+
+    .queue-header h1 {
+        font-size: 1.4rem;
+    }
+}

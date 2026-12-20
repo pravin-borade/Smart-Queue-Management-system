@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartQ Cycle Display</title>
+    <style>
+        /* --- TV STYLING --- */
+        body {
+            margin: 0;
+            background-color: #0f172a;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            background: #1e293b;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #3b82f6;
+        }
+        .brand { font-size: 2rem; font-weight: bold; }
+        .brand span { color: #ff6600; }
+        .clock { font-size: 1.5rem; color: #94a3b8; }
+
+        /* PROGRESS BAR (Timer) */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: #334155;
+        }
+        .progress-bar {
+            height: 100%;
+            background: #ff6600;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* MAIN CONTENT */
+        .main-display {
+            flex-grow: 1;
+            display: flex;
+            padding: 40px;
+            gap: 40px;
+        }
+
+        /* LEFT SIDE: NOW SERVING (Huge) */
+        .serving-box {
+            flex: 1;
+            background: white;
+            color: #1e293b;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .counter-title {
+            background: #3b82f6;
+            color: white;
+            width: 100%;
+            padding: 20px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            position: absolute;
+            top: 0;
+        }
+
+        .token-large {
+            font-size: 8rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-top: 40px;
+        }
+
+        .status-badge {
+            background: #22c55e;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* RIGHT SIDE: UPCOMING LIST */
+        .queue-box {
+            flex: 1;
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid #334155;
+        }
+
+        .queue-title {
+            font-size: 1.8rem;
+            color: #94a3b8;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .queue-item {
+            display: flex;
+            justify-content: space-between;
+            background: #334155;
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.4rem;
+        }
+
+        .q-token { color: #38bdf8; font-weight: bold; }
+        .q-name { color: white; }
+
+        /* ANIMATION */
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+<script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,mr,ta,te,bn,gu,kn,ml,pa', // English, Hindi, Marathi, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam, Punjabi
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" async src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</head>
+<body>
+    <div id="google_translate_element"></div>
+    <header>
+        <div class="brand">Smart<span>Q</span> Live</div>
+        <div class="clock" id="clock">--:--</div>
+    </header>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="timer-bar"></div>
+    </div>
+
+    <div class="main-display" id="display-area">
+        <div class="serving-box fade-in">
+            <div class="counter-title" id="disp-counter">Counter --</div>
+            <div class="token-large" id="disp-token">--</div>
+            <div class="status-badge">Now Serving</div>
+            <p style="color: #64748b; font-size: 1.2rem; margin-top: 10px;" id="disp-service">--</p>
+        </div>
+
+        <div class="queue-box fade-in">
+            <div class="queue-title">Up Next</div>
+            <div id="disp-queue-list">
+                </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="js/display.js"></script>
+</body>
+</html>

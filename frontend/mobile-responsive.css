@@ -1,0 +1,265 @@
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS (Max-Width: 768px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+    /* --- GLOBAL TWEAKS --- */
+    body {
+        overflow-x: hidden; /* Prevent horizontal scroll */
+    }
+
+    /* --- NAVBAR (Homepage & Pincode) --- */
+    .navbar {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        padding: 0;
+    }
+
+    .nav-links li {
+        margin: 5px 0;
+        width: 100%;
+    }
+
+    /* Stack the Login buttons on mobile */
+    .nav-links a.login-link {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero-section {
+        height: auto;
+        min-height: 80vh;
+        padding: 40px 20px;
+    }
+
+    .content h1 {
+        font-size: 2rem; /* Smaller heading */
+        line-height: 1.2;
+    }
+
+    .content p {
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+
+    /* --- LOGIN & PINCODE CARDS --- */
+    .login-container, .form-container {
+        padding: 15px;
+        align-items: flex-start; /* Better for keyboard popup */
+        padding-top: 40px;
+    }
+
+    .login-card, .token-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 25px 20px;
+    }
+
+    .token-card h2 {
+        font-size: 1.4rem;
+    }
+
+    /* Prevent zoom on inputs (iOS specific fix) */
+    input, select, textarea {
+        font-size: 16px !important; 
+    }
+
+    /* --- DASHBOARD LAYOUT (Admin & Operator) --- */
+    /* Convert Sidebar to Topbar */
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative; /* Un-fix it */
+        padding: 15px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+
+    /* Reset Main Content margins */
+    .main-content {
+        margin-left: 0 !important;
+        padding: 20px 15px !important;
+        width: 100%;
+    }
+
+    /* Side Nav Links (Horizontal scroll or stack) */
+    .side-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .side-nav a {
+        display: inline-block;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    /* Header adjustments */
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .status-indicator {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* --- OPERATOR CONTROLS --- */
+    .action-grid {
+        grid-template-columns: 1fr; /* Stack buttons vertically */
+        gap: 12px;
+    }
+
+    .current-token-box .token-number {
+        font-size: 3.5rem;
+    }
+
+    /* --- TABLES (Horizontal Scroll) --- */
+    /* This is critical for preventing table breakage */
+    .waiting-list, .staff-section {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        background: white;
+        border-radius: 8px;
+    }
+
+    table {
+        min-width: 500px; /* Force table to maintain width so it scrolls */
+    }
+
+    /* --- ADMIN STATS --- */
+    .stats-grid {
+        grid-template-columns: 1fr; /* 1 card per row */
+    }
+
+    /* --- MODALS (Monitor & Add Operator) --- */
+    .modal-content {
+        width: 95% !important; /* Full width minus margins */
+        margin: 10% auto;
+        padding: 20px 15px;
+        max-height: 85vh;
+        overflow-y: auto; /* Scroll if modal is too tall */
+    }
+
+    /* Monitor Modal specific */
+    #monitorModal .modal-content div[style*="grid-template-columns"] {
+        display: flex !important;
+        flex-direction: column; /* Stack the monitor columns */
+    }
+
+    #monitor-current-token {
+        font-size: 2rem !important;
+    }
+
+    /* --- TOKEN STATUS PAGE --- */
+    .queue-container {
+        padding: 10px;
+        width: 100%;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .token-number {
+        font-size: 2.2rem;
+    }
+}
+
+
+
+
+
+
+/* --- GOOGLE TRANSLATE STYLING --- */
+
+/* The container */
+#google_translate_element {
+    margin-right: 15px;
+    margin-top: 5px;
+}
+
+/* Hide the "Powered by Google" text to make it cleaner */
+.goog-te-gadget {
+    font-family: 'Segoe UI', sans-serif !important;
+    font-size: 0 !important; /* Hides text */
+    color: transparent !important;
+}
+
+/* Style the dropdown box itself */
+.goog-te-gadget .goog-te-combo {
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #334155;
+    font-size: 0.9rem;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.goog-te-gadget .goog-te-combo:hover {
+    background-color: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+/* Hide the Google Top Bar (that annoying banner) */
+body {
+    top: 0px !important;
+}
+.goog-te-banner-frame.skiptranslate {
+    display: none !important;
+}
+
+/* =========================================
+   FIX: HIDE GOOGLE TOP BAR
+   ========================================= */
+
+/* 1. Hide the Google Banner Frame */
+.goog-te-banner-frame.skiptranslate {
+    display: none !important;
+}
+
+.goog-te-banner-frame {
+    display: none !important;
+}
+
+/* 2. Reset the body position so the page doesn't move down */
+body {
+    top: 0px !important; 
+    position: static !important; 
+}
+
+/* 3. Optional: Hide the small "Google" logo in the dropdown to make it cleaner */
+.goog-logo-link {
+    display: none !important;
+}
+
+.goog-te-gadget {
+    color: transparent !important;
+}

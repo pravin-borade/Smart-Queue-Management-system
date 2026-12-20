@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  admin
+  operator
+}
+
+enum Status {
+  waiting
+  serving
+  completed
+  no_show
+}
+
+model Counter {
+  id      Int      @id @default(autoincrement())
+  name    String   @db.VarChar(100)
+  service String   @unique @db.VarChar(80)
+  enabled Boolean  @default(true)
+  nextSeq Int      @default(0)
+  staff   Staff[]
+  tickets Ticket[]
+}
+
+model Staff {
+  id           Int       @id @default(autoincrement())
+  name         String    @db.VarChar(100)
+  email        String    @unique @db.VarChar(254)
+  passwordHash String
+  role         Role
+  counterId    Int?
+  counter      Counter?  @relation(fields: [counterId], references: [id], onDelete: Restrict)
+  sessions     Session[]
+
+  @@index([counterId])
+}
+
+model Session {
+  id        String   @id @db.Uuid
+  staffId   Int
+  staff     Staff    @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  seenAt    DateTime @default(now())
+
+  @@index([staffId, expiresAt])
+  @@index([expiresAt])
+}
+
+model Ticket {
+  id         String    @id @default(uuid()) @db.Uuid
+  counterId  Int
+  counter    Counter   @relation(fields: [counterId], references: [id], onDelete: Restrict)
+  seq        Int
+  service    String
+  name       String?
+  mobile     String?   @db.VarChar(10)
+  pincode    String?   @db.VarChar(6)
+  status     Status    @default(waiting)
+  createdAt  DateTime  @default(now())
+  calledAt   DateTime?
+  finishedAt DateTime?
+
+  @@unique([counterId, seq])
+  @@index([counterId, status, seq])
+  @@index([createdAt])
+  @@index([finishedAt])
+}
