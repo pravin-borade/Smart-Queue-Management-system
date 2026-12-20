@@ -14,7 +14,7 @@
     />
 
     <style>
-      /* Google Translate Widget */
+      /* Google Translate */
       #google_translate_element {
         position: absolute;
         top: 20px;
@@ -27,13 +27,13 @@
         position: absolute !important;
         top: -1000px !important;
         left: -1000px !important;
-        height: 0px !important;
-        width: 0px !important;
+        height: 0 !important;
+        width: 0 !important;
         visibility: hidden !important;
       }
 
       body {
-        top: 0px !important;
+        top: 0 !important;
         position: static !important;
       }
 
@@ -52,71 +52,141 @@
         cursor: pointer;
       }
 
-      /* Demo Login Credentials */
-      .demo-credentials {
-        margin-top: 22px;
-        padding: 16px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-radius: 12px;
-        text-align: left;
-        color: #334155;
+      /* Two separate cards */
+      .login-page .login-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+        padding: 40px 20px;
+        box-sizing: border-box;
+        position: relative;
+        z-index: 1;
       }
 
-      .demo-credentials h3 {
+      .login-container > .login-card {
+        flex: 0 1 400px;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+
+      /* Separate demo credentials card */
+      .demo-card {
+        flex: 0 1 340px;
+        min-width: 0;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        font-family: "Poppins", sans-serif;
+        box-sizing: border-box;
+        color: #1e293b;
+      }
+
+      .demo-card h2 {
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0 0 8px;
+        color: #1e293b;
+      }
+
+      .demo-subtitle {
+        font-size: 13px;
+        color: #64748b;
+        line-height: 1.6;
+        margin-bottom: 24px;
+      }
+
+      .demo-account {
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+      }
+
+      .admin-account {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+      }
+
+      .operator-account {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+      }
+
+      .demo-account h3 {
         font-size: 15px;
         font-weight: 600;
-        text-align: center;
-        color: #1e293b;
-        margin: 0 0 8px;
-      }
-
-      .demo-credentials .demo-description {
-        font-size: 11px;
-        color: #64748b;
-        text-align: center;
         margin: 0 0 14px;
       }
 
-      .credential-box {
-        padding: 12px;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
-        margin-bottom: 10px;
+      .admin-account h3 {
+        color: #2563eb;
       }
 
-      .credential-box:last-child {
+      .operator-account h3 {
+        color: #15803d;
+      }
+
+      .credential-label {
+        display: block;
+        font-size: 11px;
+        color: #64748b;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+
+      .credential-value {
+        font-size: 13px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0 0 12px;
+        overflow-wrap: anywhere;
+        user-select: all;
+      }
+
+      .credential-value:last-child {
         margin-bottom: 0;
       }
 
-      .credential-box h4 {
-        font-size: 13px;
-        font-weight: 600;
-        color: #2563eb;
-        margin: 0 0 8px;
-      }
-
-      .credential-box p {
-        font-size: 12px;
-        color: #334155;
-        margin: 5px 0;
+      .demo-note {
+        font-size: 11px;
+        color: #64748b;
         line-height: 1.6;
-        overflow-wrap: anywhere;
+        text-align: center;
+        margin: 8px 0 0;
       }
 
-      .credential-box strong {
-        font-weight: 600;
-        color: #1e293b;
-      }
-
-      @media (max-width: 480px) {
-        .demo-credentials {
-          padding: 12px;
+      /* Responsive layout */
+      @media (max-width: 800px) {
+        .login-page .login-container {
+          flex-direction: column;
+          justify-content: flex-start;
+          gap: 20px;
+          padding: 60px 16px 30px;
+          height: auto;
         }
 
-        .credential-box {
-          padding: 10px;
+        .login-container > .login-card,
+        .login-container > .demo-card {
+          flex: none;
+          width: 100%;
+          max-width: 400px;
+        }
+
+        .demo-card {
+          padding: 24px;
+        }
+
+        body.login-page {
+          height: auto;
+          min-height: 100vh;
+          overflow-y: auto;
         }
       }
     </style>
@@ -128,6 +198,8 @@
     <div class="animated-bg"></div>
 
     <div class="login-container">
+      <!-- CARD 1: Original Login Form -->
+
       <div class="login-card">
         <div class="brand">Smart<span>Q</span></div>
 
@@ -169,50 +241,51 @@
 
           <button type="submit" class="login-btn">Sign In</button>
         </form>
-
-        <!-- Demo Login Credentials -->
-
-        <div class="demo-credentials">
-          <h3>Demo Login Credentials</h3>
-
-          <p class="demo-description">
-            Use the following credentials to explore the application and its
-            features.
-          </p>
-
-          <!-- Administrator Credentials -->
-
-          <div class="credential-box">
-            <h4>Administrator</h4>
-
-            <p>
-              <strong>Email:</strong>
-              admin@example.com
-            </p>
-
-            <p>
-              <strong>Password:</strong>
-              Admin@12345
-            </p>
-          </div>
-
-          <!-- Operator Credentials -->
-
-          <div class="credential-box">
-            <h4>Operator</h4>
-
-            <p>
-              <strong>Email:</strong>
-              operator1@gmail.com
-            </p>
-
-            <p>
-              <strong>Password:</strong>
-              op1@123456
-            </p>
-          </div>
-        </div>
       </div>
+
+      <!-- CARD 2: Separate Demo Credentials -->
+
+      <aside class="demo-card">
+        <h2>Demo Access</h2>
+
+        <p class="demo-subtitle">
+          Explore the SmartQ management system using the following demo
+          accounts.
+        </p>
+
+        <!-- Administrator -->
+
+        <div class="demo-account admin-account">
+          <h3>Administrator</h3>
+
+          <span class="credential-label">Email</span>
+
+          <p class="credential-value">admin@example.com</p>
+
+          <span class="credential-label">Password</span>
+
+          <p class="credential-value">Admin@12345</p>
+        </div>
+
+        <!-- Operator -->
+
+        <div class="demo-account operator-account">
+          <h3>Operator</h3>
+
+          <span class="credential-label">Email</span>
+
+          <p class="credential-value">operator1@gmail.com</p>
+
+          <span class="credential-label">Password</span>
+
+          <p class="credential-value">op1@123456</p>
+        </div>
+
+        <p class="demo-note">
+          These accounts are provided for project demonstration and evaluation
+          purposes.
+        </p>
+      </aside>
     </div>
 
     <script src="/socket.io/socket.io.js"></script>
