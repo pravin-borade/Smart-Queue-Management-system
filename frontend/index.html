@@ -1,30 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartQ | Digital Queue Management</title>
-    <link rel="stylesheet" href="homepage.css">
-    <link rel="stylesheet" href="mobile-responsive.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <title>Secure Login | SmartQ</title>
 
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'en',
-                includedLanguages: 'en,hi,mr,ta,te,bn,gu,kn,ml,pa', // English, Hindi, Marathi, Tamil, Telugu, Bengali, Gujarati, Kannada, Malayalam, Punjabi
-                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
-    </script>
-    <script type="text/javascript" async src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
+    <link rel="stylesheet" href="homepage.css" />
+    <link rel="stylesheet" href="mobile-responsive.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
 
     <style>
-    /* 1. SHIFT THE TOP BAR OFF-SCREEN */
-    /* We use 'top: -1000px' to move it completely out of sight */
-    .goog-te-banner-frame.skiptranslate {
+      /* Google Translate Widget */
+      #google_translate_element {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 1000;
+      }
+
+      .goog-te-banner-frame.skiptranslate {
         display: none !important;
         position: absolute !important;
         top: -1000px !important;
@@ -32,82 +30,192 @@
         height: 0px !important;
         width: 0px !important;
         visibility: hidden !important;
-    }
+      }
 
-    /* 2. FORCE BODY BACK TO TOP */
-    /* Google tries to add 'top: 40px' to the body. We force it back to 0. */
-    body {
+      body {
         top: 0px !important;
         position: static !important;
-        margin-top: 0px !important;
-    }
+      }
 
-    /* 3. STYLE THE DROPDOWN (Keep it visible) */
-    /* This ensures the dropdown button itself stays visible */
-    #google_translate_element {
-        display: inline-block;
-    }
-
-    /* Hides the "Google" text inside the container */
-    .goog-te-gadget {
+      .goog-te-gadget {
         color: transparent !important;
-        font-size: 0px !important;
-    }
+      }
 
-    /* Make the dropdown box look clean */
-    .goog-te-gadget .goog-te-combo {
+      .goog-te-gadget .goog-te-combo {
         color: #333 !important;
-        font-size: 14px !important;
-        padding: 5px 10px !important;
-        border: 1px solid #ccc !important;
-        border-radius: 4px !important;
-        background: white !important;
-        margin: 0 !important;
-    }
-    
-    /* Hide the google logo link next to the dropdown */
-    .goog-logo-link {
-        display: none !important;
-    }
-</style>
+        padding: 8px 12px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background-color: rgba(255, 255, 255, 0.9);
+        font-weight: 600;
+        outline: none;
+        cursor: pointer;
+      }
 
+      /* Demo Login Credentials */
+      .demo-credentials {
+        margin-top: 22px;
+        padding: 16px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        text-align: left;
+        color: #334155;
+      }
 
-</head>
-<body>
+      .demo-credentials h3 {
+        font-size: 15px;
+        font-weight: 600;
+        text-align: center;
+        color: #1e293b;
+        margin: 0 0 8px;
+      }
 
-    <header>
-        <nav class="navbar">
-            <div class="logo">Smart<span>Q</span></div>
-            <ul class="nav-links">
-                <li><div id="google_translate_element"></div></li>
-                
-                <li><a href="index.html">Home</a></li>
-                
-                <li>
-                    <a href="display.html" target="_blank" style="color: #ff6600; font-weight: bold;">
-                        📺 Live Display
-                    </a>
-                </li>
+      .demo-credentials .demo-description {
+        font-size: 11px;
+        color: #64748b;
+        text-align: center;
+        margin: 0 0 14px;
+      }
 
-                <li><a href="login.html?role=admin" class="login-link admin">Admin Login</a></li>
-                <li><a href="login.html?role=operator" class="login-link operator">Operator Login</a></li>
-            </ul>
-        </nav>
-    </header>
+      .credential-box {
+        padding: 12px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      }
 
-    <main class="hero-section">
-        <div class="content">
-            <h1>Skip the Line, Save Your Time.</h1>
-            <p>Generate a digital token for banks and government offices from anywhere.</p>
-            
-            <a href="pincode.html" class="btn-add-token">Add Token</a>
+      .credential-box:last-child {
+        margin-bottom: 0;
+      }
+
+      .credential-box h4 {
+        font-size: 13px;
+        font-weight: 600;
+        color: #2563eb;
+        margin: 0 0 8px;
+      }
+
+      .credential-box p {
+        font-size: 12px;
+        color: #334155;
+        margin: 5px 0;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+
+      .credential-box strong {
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      @media (max-width: 480px) {
+        .demo-credentials {
+          padding: 12px;
+        }
+
+        .credential-box {
+          padding: 10px;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="login-page">
+    <div id="google_translate_element"></div>
+
+    <div class="animated-bg"></div>
+
+    <div class="login-container">
+      <div class="login-card">
+        <div class="brand">Smart<span>Q</span></div>
+
+        <h2>Staff Login</h2>
+
+        <p>Access the management dashboard</p>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <label>Login Role</label>
+
+            <select id="role" required>
+              <option value="admin">Administrator</option>
+              <option value="operator">Operator</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              id="email"
+              placeholder="name@company.com"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+
+            <input
+              type="password"
+              id="password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <button type="submit" class="login-btn">Sign In</button>
+        </form>
+
+        <!-- Demo Login Credentials -->
+
+        <div class="demo-credentials">
+          <h3>Demo Login Credentials</h3>
+
+          <p class="demo-description">
+            Use the following credentials to explore the application and its
+            features.
+          </p>
+
+          <!-- Administrator Credentials -->
+
+          <div class="credential-box">
+            <h4>Administrator</h4>
+
+            <p>
+              <strong>Email:</strong>
+              admin@example.com
+            </p>
+
+            <p>
+              <strong>Password:</strong>
+              Admin@12345
+            </p>
+          </div>
+
+          <!-- Operator Credentials -->
+
+          <div class="credential-box">
+            <h4>Operator</h4>
+
+            <p>
+              <strong>Email:</strong>
+              operator1@gmail.com
+            </p>
+
+            <p>
+              <strong>Password:</strong>
+              op1@123456
+            </p>
+          </div>
         </div>
-    </main>
+      </div>
+    </div>
 
-    <footer>
-        <p>&copy; 2026 SmartQ Queue Management System | Govt of India Initiative</p>
-    </footer>
-
-</body>
-
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="js/login.js"></script>
+  </body>
 </html>
