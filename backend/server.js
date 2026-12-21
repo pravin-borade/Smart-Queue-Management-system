@@ -4,6 +4,10 @@ import { Server } from "socket.io";
 import { settings } from "./config/env.js";
 import { db } from "./config/db.js";
 import { createApp } from "./app.js";
+
+const PORT = Number(process.env.PORT || config.port);
+const HOST = "0.0.0.0";
+
 export function createRuntime(db, config) {
   let io;
   const server = createServer(
@@ -29,8 +33,8 @@ if (
   const config = settings();
   await db.$connect();
   const { server, io } = createRuntime(db, config);
-  server.listen(config.port, config.host, () =>
-    console.log("SmartQ listening on port " + config.port),
+  server.listen(PORT, HOST, () =>
+    console.log(`SmartQ listening on ${HOST}:${PORT}`),
   );
   for (const signal of ["SIGTERM", "SIGINT"])
     process.once(signal, () =>
