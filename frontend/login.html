@@ -1,96 +1,294 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Secure Login | SmartQ</title>
-    <link rel="stylesheet" href="homepage.css">
-    <link rel="stylesheet" href="mobile-responsive.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    
+
+    <link rel="stylesheet" href="homepage.css" />
+    <link rel="stylesheet" href="mobile-responsive.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
-        /* --- 1. POSITION THE WIDGET (Top Left) --- */
-        #google_translate_element {
-            position: absolute; /* Take it out of normal flow */
-            top: 20px;
-            left: 20px;
-            z-index: 1000; /* Ensure it's above the background */
+      /* Google Translate */
+      #google_translate_element {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 1000;
+      }
+
+      .goog-te-banner-frame.skiptranslate {
+        display: none !important;
+        position: absolute !important;
+        top: -1000px !important;
+        left: -1000px !important;
+        height: 0 !important;
+        width: 0 !important;
+        visibility: hidden !important;
+      }
+
+      body {
+        top: 0 !important;
+        position: static !important;
+      }
+
+      .goog-te-gadget {
+        color: transparent !important;
+      }
+
+      .goog-te-gadget .goog-te-combo {
+        color: #333 !important;
+        padding: 8px 12px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background-color: rgba(255, 255, 255, 0.9);
+        font-weight: 600;
+        outline: none;
+        cursor: pointer;
+      }
+
+      /* Two separate cards */
+      .login-page .login-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+        padding: 40px 20px;
+        box-sizing: border-box;
+        position: relative;
+        z-index: 1;
+      }
+
+      .login-container > .login-card {
+        flex: 0 1 400px;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+
+      /* Separate demo credentials card */
+      .demo-card {
+        flex: 0 1 340px;
+        min-width: 0;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        font-family: "Poppins", sans-serif;
+        box-sizing: border-box;
+        color: #1e293b;
+      }
+
+      .demo-card h2 {
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0 0 8px;
+        color: #1e293b;
+      }
+
+      .demo-subtitle {
+        font-size: 13px;
+        color: #64748b;
+        line-height: 1.6;
+        margin-bottom: 24px;
+      }
+
+      .demo-account {
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+      }
+
+      .admin-account {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+      }
+
+      .operator-account {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+      }
+
+      .demo-account h3 {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0 0 14px;
+      }
+
+      .admin-account h3 {
+        color: #2563eb;
+      }
+
+      .operator-account h3 {
+        color: #15803d;
+      }
+
+      .credential-label {
+        display: block;
+        font-size: 11px;
+        color: #64748b;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+      }
+
+      .credential-value {
+        font-size: 13px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0 0 12px;
+        overflow-wrap: anywhere;
+        user-select: all;
+      }
+
+      .credential-value:last-child {
+        margin-bottom: 0;
+      }
+
+      .demo-note {
+        font-size: 11px;
+        color: #64748b;
+        line-height: 1.6;
+        text-align: center;
+        margin: 8px 0 0;
+      }
+
+      /* Responsive layout */
+      @media (max-width: 800px) {
+        .login-page .login-container {
+          flex-direction: column;
+          justify-content: flex-start;
+          gap: 20px;
+          padding: 60px 16px 30px;
+          height: auto;
         }
 
-        /* --- 2. HIDE THE ANNOYING GOOGLE BANNER (Same fix as Homepage) --- */
-        .goog-te-banner-frame.skiptranslate {
-            display: none !important;
-            position: absolute !important;
-            top: -1000px !important;
-            left: -1000px !important;
-            height: 0px !important;
-            width: 0px !important;
-            visibility: hidden !important;
+        .login-container > .login-card,
+        .login-container > .demo-card {
+          flex: none;
+          width: 100%;
+          max-width: 400px;
         }
 
-        body {
-            top: 0px !important;
-            position: static !important;
+        .demo-card {
+          padding: 24px;
         }
 
-        /* --- 3. STYLE THE DROPDOWN --- */
-        .goog-te-gadget {
-            color: transparent !important; /* Hide 'Powered by Google' */
+        body.login-page {
+          height: auto;
+          min-height: 100vh;
+          overflow-y: auto;
         }
-        
-        .goog-te-gadget .goog-te-combo {
-            color: #333 !important;
-            padding: 8px 12px;
-            border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.3);
-            background-color: rgba(255,255,255,0.9);
-            font-weight: 600;
-            outline: none;
-            cursor: pointer;
-        }
+      }
     </style>
-</head>
+  </head>
 
-<body class="login-page">
-    
+  <body class="login-page">
     <div id="google_translate_element"></div>
 
     <div class="animated-bg"></div>
-    
-    <div class="login-container">
-        <div class="login-card">
-            <div class="brand">
-                Smart<span>Q</span>
-            </div>
-            <h2>Staff Login</h2>
-            <p>Access the management dashboard</p>
-            
-            <form id="loginForm">
-                <div class="input-group">
-                    <label>Login Role</label>
-                    <select id="role" required>
-                        <option value="admin">Administrator</option>
-                        <option value="operator">Operator</option>
-                    </select>
-                </div>
 
-                <div class="input-group">
-                    <label>Email Address</label>
-                    <input type="email" id="email" placeholder="name@company.com" required>
-                </div>
-                
-                <div class="input-group">
-                    <label>Password</label>
-                    <input type="password" id="password" placeholder="••••••••" required>
-                </div>
-                
-                <button type="submit" class="login-btn">Sign In</button>
-            </form>
+    <div class="login-container">
+      <!-- CARD 1: Original Login Form -->
+
+      <div class="login-card">
+        <div class="brand">Smart<span>Q</span></div>
+
+        <h2>Staff Login</h2>
+
+        <p>Access the management dashboard</p>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <label>Login Role</label>
+
+            <select id="role" required>
+              <option value="admin">Administrator</option>
+              <option value="operator">Operator</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              id="email"
+              placeholder="name@company.com"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+
+            <input
+              type="password"
+              id="password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <button type="submit" class="login-btn">Sign In</button>
+        </form>
+      </div>
+
+      <!-- CARD 2: Separate Demo Credentials -->
+
+      <aside class="demo-card">
+        <h2>Demo Access</h2>
+
+        <p class="demo-subtitle">
+          Explore the SmartQ management system using the following demo
+          accounts.
+        </p>
+
+        <!-- Administrator -->
+
+        <div class="demo-account admin-account">
+          <h3>Administrator</h3>
+
+          <span class="credential-label">Email</span>
+
+          <p class="credential-value">admin@example.com</p>
+
+          <span class="credential-label">Password</span>
+
+          <p class="credential-value">Admin@12345</p>
         </div>
+
+        <!-- Operator -->
+
+        <div class="demo-account operator-account">
+          <h3>Operator</h3>
+
+          <span class="credential-label">Email</span>
+
+          <p class="credential-value">operator1@gmail.com</p>
+
+          <span class="credential-label">Password</span>
+
+          <p class="credential-value">op1@123456</p>
+        </div>
+
+        <p class="demo-note">
+          These accounts are provided for project demonstration and evaluation
+          purposes.
+        </p>
+      </aside>
     </div>
-    
-    
+
     <script src="/socket.io/socket.io.js"></script>
     <script type="module" src="js/login.js"></script>
-</body>
+  </body>
 </html>
